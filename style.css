@@ -1,32 +1,12 @@
-html, body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  font-family: 'Calibri', sans-serif;
-}
-
-body {
-  background-color: #000000;
-  color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: stretch;
-}
-
-.controls {
-  display: flex;
-  gap: 10px;
-  padding: 10px;
-  background-color: #1a1a1a;
-}
-
-#notepad {
-  flex-grow: 1;
-  background-color: #000000;
-  color: #ffffff;
-  padding: 20px;
-  overflow: auto;
-  white-space: pre-wrap;
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; font-family: Calibri, Arial, sans-serif; }
+body { display: flex; flex-direction: column; background: #000; color: #fff; }
+.controls { display: flex; flex-direction: row; align-items: center; flex-wrap: nowrap; gap: 10px; padding: 10px; background: #1a1a1a; overflow-x: auto; flex-shrink: 0; font-size: 14px; }
+.controls > * { flex-shrink: 0; }
+.controls label { white-space: nowrap; }
+.controls button, .controls select, .controls input[type=color] { height: 28px; border: 0; border-radius: 3px; background: #707070; color: white; font: inherit; cursor: pointer; }
+.controls button, .controls select { padding: 0 9px; white-space: nowrap; }
+.controls button:hover, .controls select:hover { background: #858585; }
+.controls input[type=color] { width: 50px; padding: 3px 5px; }
+#shortcut-btn { min-width: 60px; }
+#notepad { flex: 1; min-height: 0; padding: 20px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; outline: none; font-size: 14px; }
