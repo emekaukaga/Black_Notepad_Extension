@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Black Notepad",
+  "version": "1.2.0",
+  "description": "A persistent full-tab notepad.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Black Notepad",
+    "default_icon": {
+      "16": "notepad_icon_16x16.png",
+      "48": "notepad_icon_48x48.png",
+      "128": "notepad_icon_128x128.png"
+    }
+  },
+  "commands": {
+    "open-notepad": {
+      "suggested_key": {
+        "default": "Alt+N",
+        "mac": "MacCtrl+N"
+      },
+      "description": "Open Black Notepad"
+    }
+  },
+  "icons": {
+    "16": "notepad_icon_16x16.png",
+    "48": "notepad_icon_48x48.png",
+    "128": "notepad_icon_128x128.png"
+  }
+}
