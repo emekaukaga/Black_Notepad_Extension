@@ -1,6 +1,7 @@
 name: One-time Black Notepad historical commit backfill
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
