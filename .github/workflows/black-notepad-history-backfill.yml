@@ -1,0 +1,44 @@
+name: One-time Black Notepad historical commit backfill
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/black-notepad-history-backfill.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  archive-historical-snapshots:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create historical source commits, retaining existing history
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Emeka Ukaga"
+          git config user.email "115043840+emekaukaga@users.noreply.github.com"
+
+          # Idempotency: skip if these source snapshots were already backfilled.
+          if [ ! -d "release-history/2026-12-16-v1.1.0" ]; then
+            mkdir -p release-history/2026-12-16-v1.1.0
+            cp history/2026-12-16-v1.1.0/{notepad.html,style.css,script.js,README.md} release-history/2026-12-16-v1.1.0/
+            git add release-history/2026-12-16-v1.1.0
+            GIT_AUTHOR_DATE='2026-12-16T10:44:00-08:00' GIT_COMMITTER_DATE='2026-12-16T10:44:00-08:00' git commit -m 'Historical source: Black Notepad v1.1 working snapshot (2026-12-16)'
+          fi
+
+          if [ ! -d "release-history/2026-12-21-v1.2.0" ]; then
+            mkdir -p release-history/2026-12-21-v1.2.0
+            cp history/2026-12-21-v1.2.0/{notepad.html,style.css,script.js,manifest.json,background.js,~README.md,~CHANGELOG.md,~DOCUMENTATION.md,ARCHIVE-NOTE.md} release-history/2026-12-21-v1.2.0/
+            git add release-history/2026-12-21-v1.2.0
+            GIT_AUTHOR_DATE='2026-12-21T09:00:00-08:00' GIT_COMMITTER_DATE='2026-12-21T09:00:00-08:00' git commit -m 'Historical source: Black Notepad v1.2.0 distribution (2026-12-21)'
+          fi
+
+          # Add new commits to main without rewriting or force-pushing existing history.
+          git push origin HEAD:main
